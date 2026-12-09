@@ -15,16 +15,16 @@ This skill orchestrates 3 phases + 1 quality gate + 1 summary generation step.
 
 ## Steps
 
+Where a step runs `python3`, use `.venv/bin/python` from the ESCALA copy if it
+exists: it has the libraries ESCALA needs.
+
 ### Step 1: Capture Session Activity
 
-Ask the user conversationally:
+Fill the fields below from what was said in this conversation. Ask the owner
+only for a field you cannot fill, one question at a time. Example: if the
+owner built his FACChart today, do not ask which worksheet he used.
 
-1. "¿En qué decisión trabajamos hoy?" (People / Strategy / Execution / Cash)
-2. "¿Trabajamos algún worksheet o herramienta?"
-3. "¿Creamos tareas nuevas o completamos alguna?"
-4. "¿Cuánto duró la sesión aproximadamente? (minutos)"
-
-Collect into structured data:
+Fields:
 - `decision_focus` — one of: people, strategy, execution, cash
 - `duration_minutes` — positive integer
 - `worksheets_completed` — list (can be empty)
@@ -119,11 +119,11 @@ echo '{
 - Continue to Step 4 only when both checks pass.
 
 **Adapter rules:**
-- MUST NOT contain business logic — only JSON assembly and subprocess invocation.
-- MUST NOT re-ask the user any questions (all data already collected in Step 1).
+- Keep business logic out of this step: it only assembles JSON and runs the modules.
+- Do not ask the owner again: Step 1 already has every field.
 - Step 4 confirmation text is unchanged.
 
-### Step 4: Sync (Stub)
+### Step 4: Confirm
 
 Verify that the session log file exists and is non-empty.
 

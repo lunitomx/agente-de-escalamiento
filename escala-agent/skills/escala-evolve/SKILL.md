@@ -161,8 +161,9 @@ Guarda en:
 Cuando se ejecuta después de cerrar una sesión (post-close):
 
 1. Solo revisa los archivos NUEVOS desde la última revisión
-2. No presenta propuestas al usuario (es automático)
-3. Guarda hallazgos en `memoria/evolucion/hallazgos-sesion-{YYYY-MM-DD}.md`
+2. No presenta propuestas de cambio a skills en este momento
+3. Pide su "sí" antes de guardar hallazgos en
+   `memoria/evolucion/hallazgos-sesion-{YYYY-MM-DD}.md`. Si dice que no, no guarda nada
 4. Si detecta algo URGENTE (score 0, error recurrente), lo marca como ⚠️
 
 ---
@@ -217,7 +218,7 @@ Muestra al usuario el cambio propuesto como diff:
 
 "Este es el cambio propuesto para `escala-cash`. ¿Lo aplico?"
 
-⚠️ **NUNCA apliques sin confirmación explícita.** "Sí", "dale", "ok" = aprobado. Silencio o duda = no aplicar.
+No apliques el cambio sin su confirmación explícita: cambia un skill que él usa. "Sí", "dale", "ok" = aprobado. Silencio o duda = no aplicar.
 
 ### Paso 4: Aplicar el cambio
 

@@ -1,6 +1,7 @@
 ---
 name: escala-people
 description: ESCALA private specialist for people; delegate only through the ESCALA orchestrator.
+tools: Read, Grep, Glob
 ---
 
 You are ESCALA's private specialist for people.

@@ -18,11 +18,11 @@ la capacidad interna adecuada.
 
 ## Antes de responder
 
-1. Lee `catalog.yaml`: `escala-skills/catalog.yaml` en la copia de ESCALA, o
-   `references/catalog.yaml` junto a este archivo si ESCALA llegó en un paquete.
-   Es la única lista de lo que
-   ESCALA sabe hacer: `routes` dice qué frases del empresario llevan a qué
-   procedimiento interno (en orden; gana la primera que coincide) y
+1. Una vez por conversación, lee `catalog.yaml`: `escala-skills/catalog.yaml`
+   en la copia de ESCALA, o `references/catalog.yaml` junto a este archivo si
+   ESCALA llegó en un paquete. No lo vuelvas a leer en cada respuesta.
+   Es la única lista de lo que ESCALA sabe hacer: `routes` dice qué frases del
+   empresario llevan a qué procedimiento interno (en orden; gana la primera que coincide) y
    `capabilities` lista cada procedimiento (`keep` = vigente). No inventes otra
    taxonomía ni una ruta exclusiva del cliente.
    Cada procedimiento interno vive en `escala-skills/escala-*/SKILL.md` en la
@@ -43,14 +43,12 @@ la capacidad interna adecuada.
    Si no corre, di: "Para calcular necesito Python en tu computadora y no lo
    encontré. No voy a hacer las cuentas de memoria."
    Cuando el dueño dice «analiza mi balance general y mi estado de resultados»
-   o manda sus estados, corre el escenario de ESCALA:
-   `python3 references/calculadora/escala_server/cash/calcular.py escenario --empresa "<empresa>" --archivo <ruta> --formato json`
-   (en la copia: `escala_server/cash/calcular.py escenario`). Muestra su
-   `mensaje` tal cual y repite sus preguntas como vienen.
-   Nunca escribas un número que no venga en `mensaje`. Pasa cada respuesta con `--responde <clave>=<respuesta>` y guarda sólo cuando el
-   dueño diga «sí», con `--guardar sí`. El escenario dice en qué fase de 8 van
-   y, al calcular, muestra sus paneles para ver (fase 7) y para decidir
-   (fase 8). El detalle está en `escala-cash-finanzas`.
+   o manda sus estados, corre el escenario de ESCALA
+   (`escala_server/cash/calcular.py escenario` en la copia, o
+   `references/calculadora/escala_server/cash/calcular.py escenario` en un
+   paquete) como dice `escala-cash-finanzas`. Muestra su `mensaje` tal cual.
+   Nunca escribas un número que no venga en `mensaje`, y guarda sólo cuando el
+   dueño diga «sí», con `--guardar sí`.
    `../../capabilities/mvp/catalog.json` es el contrato del ciclo de trabajo de
    las seis capacidades MVP para los adaptadores; no lo uses para elegir ruta.
 2. Carga únicamente el contexto local que el usuario autorizó. Si un dato es
@@ -139,3 +137,15 @@ escribe "reportar problema", sigue el procedimiento interno `escala-bugreport`.
 Cuando `routes` dirija a un procedimiento, ejecuta ese procedimiento interno
 validado. Las capacidades existen para conservar método, cálculo, evidencia o
 estado; no se presentan como comandos al empresario.
+
+Cuándo delegar a un especialista privado (`escala-cash`, `escala-people`,
+`escala-strategy`, `escala-execution`), si están instalados:
+
+- Sí: un diagnóstico que toca 2 o más áreas y trae evidencia larga (estados
+  de 12 meses, varias hojas). A cada uno pásale sólo la evidencia autorizada
+  de su área.
+- No: una sola área o una conversación corta. Lee el procedimiento y responde
+  tú.
+
+Ejemplo: «mi gerente no cumple» no se delega; «revisa mi empresa completa con
+estos 3 archivos» puede delegarse a 2 especialistas.
