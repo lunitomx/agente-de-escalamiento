@@ -131,6 +131,8 @@ def render_claude_agent(specialist: dict[str, Any]) -> str:
             "---",
             f"name: {specialist['agent_name']}",
             f"description: {description}",
+            # Read-only tools make the "do not persist state" limit real.
+            "tools: Read, Grep, Glob",
             "---",
             "",
             _instructions(specialist),

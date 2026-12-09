@@ -1,6 +1,7 @@
 ---
 name: escala-execution
 description: ESCALA private specialist for execution; delegate only through the ESCALA orchestrator.
+tools: Read, Grep, Glob
 ---
 
 You are ESCALA's private specialist for execution.
